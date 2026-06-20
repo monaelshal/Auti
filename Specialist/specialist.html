@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Specialists Directory — AutiCare</title>
+<link rel="stylesheet" href="./specialist.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../../index.html" class="logo">AutiCare<span class="logo-dot"></span></a>
+  <a href="../index.html#specialists" class="back-link">← Back to Home</a>
+</nav>
+
+<!-- HERO -->
+<div class="sp-hero">
+  <div class="hero-label">Specialists Hub</div>
+  <h1>Find the Right Expert for Your Child</h1>
+  <p>All specialists are verified, licensed, and experienced in working with children on the autism spectrum across Egypt.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><h3>320+</h3><p>Verified Specialists</p></div>
+    <div class="hero-stat"><h3>3</h3><p>Cities Covered</p></div>
+    <div class="hero-stat"><h3>98%</h3><p>Parent Satisfaction</p></div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="sp-filters">
+  <span class="filter-label">Filter by city:</span>
+  <div class="filter-btns">
+    <button class="filter-btn active" data-city="all" onclick="filterCity('all')">All Cities</button>
+    <button class="filter-btn" data-city="Cairo" onclick="filterCity('Cairo')">Cairo</button>
+    <button class="filter-btn" data-city="Alexandria" onclick="filterCity('Alexandria')">Alexandria</button>
+    <button class="filter-btn" data-city="Tanta" onclick="filterCity('Tanta')">Tanta</button>
+  </div>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="Search by name or specialty..." oninput="handleSearch(event)"/>
+  </div>
+</div>
+
+<!-- GRID -->
+<div class="sp-body">
+  <p class="sp-count" id="spCount">Showing <span>6</span> specialists</p>
+  <div class="sp-grid" id="spGrid"></div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+
+    <div id="bookingForm">
+      <div class="modal-label">Book Appointment</div>
+      <h2 id="modalDoctorName">Book Appointment</h2>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Full Name *</label>
+          <input type="text" id="bName" placeholder="e.g. Sara Ahmed"/>
+        </div>
+        <div class="form-group">
+          <label>Phone Number *</label>
+          <input type="tel" id="bPhone" placeholder="+20 1XX XXX XXXX"/>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Date *</label>
+          <input type="date" id="bDate"/>
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <select id="bTime">
+            <option value="">Select time</option>
+            <option>9:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>1:00 PM</option>
+            <option>2:00 PM</option>
+            <option>3:00 PM</option>
+            <option>4:00 PM</option>
+            <option>5:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Child's Age</label>
+        <select id="bAge">
+          <option value="">Select age</option>
+          <option>Under 2 years</option>
+          <option>2–3 years</option>
+          <option>3–4 years</option>
+          <option>4–6 years</option>
+          <option>6–8 years</option>
+          <option>8+ years</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Notes <span style="font-weight:400;color:var(--text-muted)">(optional)</span></label>
+        <textarea id="bNotes" placeholder="Any notes for the specialist — e.g. specific concerns, previous diagnoses, therapy history..."></textarea>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+        <button class="btn-confirm" onclick="confirmBooking()">✓ Confirm Booking</button>
+      </div>
+    </div>
+
+    <div class="success-screen" id="successScreen">
+      <div class="success-icon">🎉</div>
+      <h3>Booking Request Sent!</h3>
+      <p><span id="successName"></span>'s team will contact you within 24 hours to confirm your appointment.</p>
+    </div>
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div class="modal-overlay" id="profileOverlay">
+  <div class="modal">
+    <button class="modal-close" onclick="closeProfile()">✕</button>
+    <div class="modal-label">Specialist Profile</div>
+    <h2 id="profileDoctorName"></h2>
+    <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:20px;" id="profileRole"></p>
+
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:16px;">
+      <span style="font-size:0.9rem;color:#f4a020;font-weight:700;" id="profileRating"></span>
+    </div>
+
+    <div style="margin-bottom:16px;" id="profileTags"></div>
+
+    <div style="background:var(--bg-soft);border-radius:var(--radius-sm);padding:16px 20px;margin-bottom:16px;">
+      <div style="font-size:0.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mint-dark);margin-bottom:8px;">About</div>
+      <p style="font-size:0.9rem;color:var(--text-muted);line-height:1.7;" id="profileAbout"></p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:24px;">
+      <div style="background:var(--bg-soft);border-radius:var(--radius-sm);padding:14px 16px;">
+        <div style="font-size:0.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mint-dark);margin-bottom:4px;">Location</div>
+        <div style="font-size:0.88rem;color:var(--text);" id="profileCity"></div>
+      </div>
+      <div style="background:var(--bg-soft);border-radius:var(--radius-sm);padding:14px 16px;">
+        <div style="font-size:0.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mint-dark);margin-bottom:4px;">Availability</div>
+        <div style="font-size:0.88rem;color:var(--text);" id="profileAvail"></div>
+      </div>
+    </div>
+
+    <button class="btn-confirm" style="width:100%" onclick="closeProfile(); openBooking(currentDoctor ? currentDoctor.id : '')">Book an Appointment →</button>
+  </div>
+</div>
+
+<script src="./specialist.js"></script>
+</body>
+</html>

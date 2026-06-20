@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Early Screening — AutiCare</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="screening.css"/>
+</head>
+<body>
+
+<nav>
+  <a href="../index.html" class="logo">AutiCare<span class="logo-dot"></span></a>
+  <a href="../index.html" class="back-link">← Back to Home</a>
+</nav>
+
+<div class="screen-hero">
+  <div class="badge">🔬 Based on M-CHAT-R Validated Tool</div>
+  <h1>Free Autism Early Screening</h1>
+  <p>This screening takes about 5–10 minutes. Answer honestly based on your child's <strong>typical behavior</strong> — not their best or worst day.</p>
+  <div class="disclaimer">⚠️ This is a screening tool, not a diagnosis. A positive result means your child may benefit from a professional evaluation — not that they definitely have autism.</div>
+</div>
+
+<div class="progress-wrap">
+  <div class="progress-bar-bg">
+    <div class="progress-bar-fill" id="progressBar" style="width:5%"></div>
+  </div>
+  <div class="progress-label">
+    <span id="progressText">Step 1 of 4 — Child Info</span>
+    <span id="progressPct">5%</span>
+  </div>
+</div>
+
+<div class="screen-form">
+
+  <!-- STEP 1: CHILD INFO -->
+  <div class="questions-section active" id="step-0">
+    <div class="child-info-card">
+      <h2>👶 Tell us about your child</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Child's First Name</label>
+          <input type="text" id="childName" placeholder="e.g. Ahmed"/>
+        </div>
+        <div class="form-group">
+          <label>Child's Age</label>
+          <select id="childAge">
+            <option value="">Select age</option>
+            <option>16–18 months</option>
+            <option>18–24 months</option>
+            <option>24–30 months</option>
+            <option>30–36 months</option>
+            <option>3–4 years</option>
+            <option>4–5 years</option>
+            <option>5+ years</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Child's Gender</label>
+          <select id="childGender">
+            <option value="">Select gender</option>
+            <option>Boy</option>
+            <option>Girl</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Your Relationship</label>
+          <select>
+            <option>Mother</option>
+            <option>Father</option>
+            <option>Grandparent</option>
+            <option>Other Caregiver</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="form-nav">
+      <span></span>
+      <button class="btn-next" onclick="nextStep(0)">Begin Screening →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2: SOCIAL COMMUNICATION -->
+  <div class="questions-section" id="step-1">
+    <div class="section-header">
+      <div class="section-num">Section 1 of 3</div>
+      <h2>Social Communication</h2>
+      <p>Answer based on what your child <strong>typically</strong> does, not what they did once or twice.</p>
+    </div>
+
+    <div class="question-card" id="q1">
+      <div class="question-num">Question 1</div>
+      <div class="question-text">If you point at something across the room, does your child look at it?</div>
+      <div class="question-hint">💡 If you point at an animal or toy, does your child follow your finger with their eyes?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q1','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q1','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q2">
+      <div class="question-num">Question 2</div>
+      <div class="question-text">Does your child make eye contact with you?</div>
+      <div class="question-hint">💡 Does your child look at your face and eyes during play, feeding, or conversation?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q2','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q2','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q3">
+      <div class="question-num">Question 3</div>
+      <div class="question-text">Does your child try to get you to watch them do something?</div>
+      <div class="question-hint">💡 Does your child try to attract your attention to their own activity, not just to get help?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q3','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q3','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q4">
+      <div class="question-num">Question 4</div>
+      <div class="question-text">Does your child respond to their name when you call it?</div>
+      <div class="question-hint">💡 When you call your child's name from across the room, do they look up at you?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q4','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q4','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q5">
+      <div class="question-num">Question 5</div>
+      <div class="question-text">Does your child point with their index finger to ask for something or show interest?</div>
+      <div class="question-hint">💡 Does your child point to things they want, or to interesting things they want to share with you?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q5','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q5','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="form-nav">
+      <button class="btn-prev" onclick="prevStep(1)">← Back</button>
+      <button class="btn-next" onclick="nextStep(1)">Next Section →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3: BEHAVIOR & PLAY -->
+  <div class="questions-section" id="step-2">
+    <div class="section-header">
+      <div class="section-num">Section 2 of 3</div>
+      <h2>Behavior & Play</h2>
+      <p>These questions help us understand your child's play patterns and behavioral tendencies.</p>
+    </div>
+
+    <div class="question-card" id="q6">
+      <div class="question-num">Question 6</div>
+      <div class="question-text">Does your child play pretend? (e.g., feeding a doll, talking on a toy phone)</div>
+      <div class="question-hint">💡 Does your child pretend that objects are something else or act out scenarios in play?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q6','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q6','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q7">
+      <div class="question-num">Question 7</div>
+      <div class="question-text">Does your child show repetitive movements? (e.g., hand flapping, rocking, spinning)</div>
+      <div class="question-hint">💡 Does your child repeat certain body movements, especially when excited or upset?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q7','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q7','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q8">
+      <div class="question-num">Question 8</div>
+      <div class="question-text">Does your child get very upset by small changes in routine?</div>
+      <div class="question-hint">💡 Does your child become very distressed if you take a different route, change meal times, or rearrange objects?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q8','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q8','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q9">
+      <div class="question-num">Question 9</div>
+      <div class="question-text">Does your child seem unusually sensitive to sounds, textures, or lights?</div>
+      <div class="question-hint">💡 Covering ears for normal sounds, refusing certain food textures, or being bothered by bright lights?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q9','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q9','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q10">
+      <div class="question-num">Question 10</div>
+      <div class="question-text">Does your child have an intense, unusual interest in specific objects or topics?</div>
+      <div class="question-hint">💡 An obsessive interest in fans, wheels, numbers, or a very narrow set of topics?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q10','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q10','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="form-nav">
+      <button class="btn-prev" onclick="prevStep(2)">← Back</button>
+      <button class="btn-next" onclick="nextStep(2)">Next Section →</button>
+    </div>
+  </div>
+
+  <!-- STEP 4: LANGUAGE -->
+  <div class="questions-section" id="step-3">
+    <div class="section-header">
+      <div class="section-num">Section 3 of 3</div>
+      <h2>Language & Development</h2>
+      <p>These questions focus on your child's speech and language development milestones.</p>
+    </div>
+
+    <div class="question-card" id="q11">
+      <div class="question-num">Question 11</div>
+      <div class="question-text">Does your child use words or phrases to communicate meaningfully?</div>
+      <div class="question-hint">💡 Can your child use words to express needs, thoughts, or feelings — not just repeat what they heard?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q11','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q11','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q12">
+      <div class="question-num">Question 12</div>
+      <div class="question-text">Does your child ever repeat phrases or words out of context? (echolalia)</div>
+      <div class="question-hint">💡 Does your child repeat things from TV or things you said — but not in a meaningful way?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q12','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q12','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q13">
+      <div class="question-num">Question 13</div>
+      <div class="question-text">Did your child lose language or social skills they previously had?</div>
+      <div class="question-hint">💡 Did they stop saying words they used to say, or become less interested in people they used to enjoy?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q13','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q13','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q14">
+      <div class="question-num">Question 14</div>
+      <div class="question-text">Does your child imitate what other people do? (e.g., wave bye-bye, clap hands)</div>
+      <div class="question-hint">💡 Does your child copy gestures, actions, or facial expressions they see others do?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q14','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q14','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="question-card" id="q15">
+      <div class="question-num">Question 15</div>
+      <div class="question-text">Does your child seem interested in other children and try to interact with them?</div>
+      <div class="question-hint">💡 Does your child notice, approach, or try to play with other children their age?</div>
+      <div class="answer-btns">
+        <button class="answer-btn" onclick="answer('q15','yes',this)">✓ Yes</button>
+        <button class="answer-btn" onclick="answer('q15','no',this)">✗ No</button>
+      </div>
+    </div>
+
+    <div class="form-nav">
+      <button class="btn-prev" onclick="prevStep(3)">← Back</button>
+      <button class="btn-next" onclick="showResults()">See My Results →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div class="results-section" id="step-results">
+    <div class="result-card" id="resultCard"></div>
+  </div>
+
+</div>
+
+<script src="./screening.js"></script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact Us — AutiCare</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="contact.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="index.html" class="logo">AutiCare<span class="logo-dot"></span></a>
+  <a href="../index.html" class="back-link">← Back to Home</a>
+</nav>
+
+<!-- HERO -->
+<div class="contact-hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle2"></div>
+  <div class="hero-label">We're Here For You</div>
+  <h1>Get in <em>Touch</em></h1>
+  <p>Have a question, need support, or want to share your experience? Our team is always here — reach out and we'll respond within 24 hours.</p>
+</div>
+
+<!-- BODY -->
+<div class="contact-body">
+
+  <!-- LEFT: Info Cards -->
+  <div class="info-col">
+
+    <div class="info-card">
+      <div class="info-icon">📍</div>
+      <div>
+        <h4>Our Location</h4>
+        <p>Cairo, Egypt</p>
+        <span class="info-sub">Serving families across Egypt & beyond</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon">✉️</div>
+      <div>
+        <h4>Email Us</h4>
+        <p>support@auticare.eg</p>
+        <span class="info-sub">We reply within 24 hours</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon">📞</div>
+      <div>
+        <h4>Call Us</h4>
+        <p>+20 100 000 0000</p>
+        <span class="info-sub">Sat – Thu, 9am – 6pm</span>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-icon">💬</div>
+      <div>
+        <h4>Join Community</h4>
+        <p>Facebook Group</p>
+        <span class="info-sub">12,000+ parents supporting each other</span>
+      </div>
+    </div>
+
+    <!-- Quote card -->
+    <div class="quote-card">
+      <div class="quote-mark">"</div>
+      <p>Every question you ask is a step forward for your child.</p>
+      <span>— AutiCare Team</span>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: Form -->
+  <div class="form-col">
+    <div class="form-card">
+      <div class="form-header">
+        <div class="form-label">Send a Message</div>
+        <h2>How can we help you?</h2>
+      </div>
+
+      <div class="form-body" id="contactForm">
+
+        <div class="input-row">
+          <div class="input-group">
+            <label>Full Name <span class="required">*</span></label>
+            <input type="text" id="fName" placeholder="e.g. Sara Ahmed"/>
+          </div>
+          <div class="input-group">
+            <label>Email Address <span class="required">*</span></label>
+            <input type="email" id="fEmail" placeholder="sara@example.com"/>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label>Phone Number <span class="optional">(optional)</span></label>
+          <input type="tel" id="fPhone" placeholder="+20 1XX XXX XXXX"/>
+        </div>
+
+        <div class="input-group">
+          <label>Topic <span class="required">*</span></label>
+          <select id="fTopic">
+            <option value="">Select a topic...</option>
+            <option>General Question</option>
+            <option>About Screening Results</option>
+            <option>Finding a Specialist</option>
+            <option>Activities & Therapy</option>
+            <option>Technical Support</option>
+            <option>Partnership / Collaboration</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Your Message <span class="required">*</span></label>
+          <textarea id="fMessage" placeholder="Tell us how we can help you and your child..."></textarea>
+        </div>
+
+        <div class="form-footer">
+          <p class="privacy-note">🔒 Your information is private and will never be shared.</p>
+          <button class="btn-send" onclick="sendMessage()">
+            Send Message →
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Success State -->
+      <div class="success-state" id="successState">
+        <div class="success-icon">🎉</div>
+        <h3>Message Sent!</h3>
+        <p>Thank you for reaching out. Our team will get back to you within 24 hours.</p>
+        <button class="btn-back" onclick="resetForm()">Send Another Message</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script src="contact.js"></script>
+</body>
+</html>

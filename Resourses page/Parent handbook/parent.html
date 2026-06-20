@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Handbook — AutiCare</title>
+    <link rel="stylesheet" href="../Parent handbook/parent.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="main-screen-container">
+        <aside class="hb-sidebar">
+            <div class="sb-header">
+                <a href="../../index.html" class="back-home-btn"><i class="fas fa-arrow-left "></i> Home</a>
+                <h1 class="hb-logo">Auti<span>Care</span></h1>
+                <p class="hb-subtitle">Parent Handbook</p>
+            </div>
+
+            <nav class="sb-nav">
+                <button class="sb-tab-btn active" onclick="openChapter(event, 'diagnosis')">
+                    <i class="fas fa-map-signs"></i> Diagnosis Roadmap
+                </button>
+                <button class="sb-tab-btn" onclick="openChapter(event, 'therapy')">
+                    <i class="fas fa-hand-holding-heart"></i> Therapy Options
+                </button>
+                <button class="sb-tab-btn" onclick="openChapter(event, 'communication')">
+                    <i class="fas fa-comments"></i> Communication Tools
+                </button>
+                <button class="sb-tab-btn" onclick="openChapter(event, 'behavior')">
+                    <i class="fas fa-brain"></i> Behavioral Support
+                </button>
+                <button class="sb-tab-btn" onclick="openChapter(event, 'selfcare')">
+                    <i class="fas fa-user-shield"></i> Parental Self-Care
+                </button>
+            </nav>
+
+            <div class="sb-footer">
+                <button class="full-download-btn"><i class="fas fa-download"></i> Download PDF</button>
+            </div>
+        </aside>
+
+        <main class="hb-main-content">
+            <div id="diagnosis" class="tab-panel active">
+                <div class="ch-header">
+                    <div class="badge-row">
+                        <span class="content-badge medical">Healthcare</span>
+                    </div>
+                    <h2>The Roadmap After Diagnosis</h2>
+                    <p class="intro-p">Receiving a diagnosis can be overwhelming. This guide simplifies your immediate steps in Egypt.</p>
+                </div>
+
+                <div class="cards-flex">
+                    <div class="info-card">
+                        <i class="fas fa-id-card card-icon main-navy"></i>
+                        <h4>Services Card</h4>
+                        <p>Apply for the **Integrated Services Card** online. This is key for benefits.</p>
+                        <a href="https://rdis.moss.gov.eg" target="_blank" class="card-link">Visit Website →</a>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-user-md card-icon main-navy"></i>
+                        <h4>Medical File</h4>
+                        <p>Visit a specialized **University Hospital** (like Ain Shams or Cairo Univ) to create a certified multidisciplinary report.</p>
+                    </div>
+                </div>
+
+                <div class="checklist-section">
+                    <h3>Essential Documents Checklist:</h3>
+                    <div class="check-item">
+                        <input type="checkbox" id="doc1">
+                        <label for="doc1">Certified Medical Report (Multi-disciplinary)</label>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="doc2">
+                        <label for="doc2">Stanford-Binet IQ Test (Gov. Certified)</label>
+                    </div>
+                    <div class="check-item">
+                        <input type="checkbox" id="doc3">
+                        <label for="doc3">Birth Certificate (Computerized)</label>
+                    </div>
+                </div>
+            </div>
+
+<div id="therapy" class="tab-panel">
+    <div class="ch-header">
+        <span class="content-badge therapy">Evidence-Based Interventions</span>
+        <h2>Therapeutic Roadmap</h2>
+        <p class="intro-p">Therapy is not a "cure," but a way to provide your child with the tools to navigate the world independently.</p>
+    </div>
+
+    <div class="modern-card therapy-highlight">
+        <i class="fas fa-clock t-mint"></i>
+        <div>
+            <h4>The "Golden Window"</h4>
+            <p>Early intervention (ages 2-6) is the most effective period for brain plasticity. Starting early makes a lifetime of difference.</p>
+        </div>
+    </div>
+
+    <div class="therapy-grid-detailed">
+        <div class="modern-card detail-card">
+            <div class="card-status">Primary Behavior Tool</div>
+            <i class="fas fa-puzzle-piece card-icon t-mint"></i>
+            <h4>ABA (Applied Behavior Analysis)</h4>
+            <p>The most widely used therapy for behavior modification and skill acquisition.</p>
+            <ul class="detail-list">
+                <li><strong>Frequency:</strong> Usually 15-40 hours per week.</li>
+                <li><strong>Focus:</strong> Reducing repetitive behaviors and increasing social compliance.</li>
+                <li><strong>Home Tip:</strong> Use "Positive Reinforcement" (Rewards) immediately after a good behavior.</li>
+            </ul>
+        </div>
+
+        <div class="modern-card detail-card">
+            <i class="fas fa-comment-dots card-icon t-navy"></i>
+            <h4>Speech & Language Therapy</h4>
+            <p>Focuses on both "Expressive" (speaking) and "Receptive" (understanding) language.</p>
+            <ul class="detail-list">
+                <li><strong>Frequency:</strong> 2-3 sessions per week.</li>
+                <li><strong>Focus:</strong> Articulation, social cues, and using alternative tools like PECS.</li>
+                <li><strong>Home Tip:</strong> Narrative your daily actions ("Mom is washing the apple") to build vocabulary.</li>
+            </ul>
+        </div>
+
+        <div class="modern-card detail-card">
+            <i class="fas fa-hands card-icon t-mint"></i>
+            <h4>Occupational Therapy (OT)</h4>
+            <p>Helps children achieve independence in daily "occupations" like eating, dressing, and writing.</p>
+            <ul class="detail-list">
+                <li><strong>Frequency:</strong> 1-2 sessions per week.</li>
+                <li><strong>Focus:</strong> Fine motor skills and Sensory Integration (handling lights/sounds).</li>
+                <li><strong>Home Tip:</strong> Sensory play with sand or dough helps desensitize tactile defensiveness.</li>
+            </ul>
+        </div>
+
+        <div class="modern-card detail-card">
+            <i class="fas fa-users card-icon t-navy"></i>
+            <h4>Social Skills Groups</h4>
+            <p>Structured groups where children practice interacting with peers in a safe, guided setting.</p>
+            <ul class="detail-list">
+                <li><strong>Frequency:</strong> Once a week.</li>
+                <li><strong>Focus:</strong> Turn-taking, sharing, and understanding "unspoken" social rules.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+            <div id="communication" class="tab-panel">
+    <div class="ch-header">
+        <span class="content-badge community">Alternative Communication</span>
+        <h2>Communication Strategies</h2>
+        <p class="intro-p">Speech is just one way to communicate. We focus on giving your child a "Voice," whether through words, signs, or pictures.</p>
+    </div>
+
+    <div class="communication-grid-detailed">
+        <div class="modern-card detail-card">
+            <div class="card-status">Visual Tool</div>
+            <i class="fas fa-th-large card-icon t-mint"></i>
+            <h4>PECS (Picture Exchange)</h4>
+            <p>A systematic way to teach children to initiate communication by swapping a picture for a desired item.</p>
+            <ul class="detail-list">
+                <li><strong>Phase 1:</strong> Physical exchange (The child gives a picture of a cookie to get a cookie).</li>
+                <li><strong>Benefit:</strong> Reduces "Communication Frustration" and aggressive behavior.</li>
+                <li><strong>Home Tip:</strong> Keep a "Choice Board" on the fridge with icons for juice, milk, and water.</li>
+            </ul>
+        </div>
+
+        <div class="modern-card detail-card">
+            <i class="fas fa-tablet-alt card-icon t-navy"></i>
+            <h4>AAC Apps & Devices</h4>
+            <p>Augmentative and Alternative Communication tools using tablets or high-tech devices.</p>
+            <ul class="detail-list">
+                <li><strong>How it works:</strong> The child presses an icon, and the device speaks the word aloud.</li>
+                <li><strong>Advantage:</strong> Provides a clear auditory model for the child to eventually mimic.</li>
+            </ul>
+        </div>
+
+        <div class="modern-card detail-card">
+            <i class="fas fa-book-open card-icon t-mint"></i>
+            <h4>Social Stories</h4>
+            <p>Short, simple stories used to explain social situations and expected behaviors.</p>
+            <ul class="detail-list">
+                <li><strong>Usage:</strong> Preparing for a haircut, a doctor's visit, or a birthday party.</li>
+                <li><strong>Home Tip:</strong> Create a personalized book with real photos of your child doing the activity.</li>
+            </ul>
+        </div>
+
+        <div class="modern-card detail-card">
+            <i class="fas fa-hands card-icon t-navy"></i>
+            <h4>Signs & Natural Gestures</h4>
+            <p>Using simplified sign language (like "More," "Eat," "Finished") alongside spoken words.</p>
+            <ul class="detail-list">
+                <li><strong>Myth Buster:</strong> Signs do NOT delay speech; they actually bridge the gap to verbalizing.</li>
+                <li><strong>Focus:</strong> Reducing the "Cognitive Load" of trying to find the right word.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="pro-tip-box">
+        <div class="tip-icon-circle"><i class="fas fa-comments"></i></div>
+        <div class="tip-text">
+            <h5>The "Wait Time" Rule:</h5>
+            <p>After asking your child a question, wait for <strong>10 full seconds</strong> before repeating it. Their brain needs extra time to process the "Input" and formulate an "Output."</p>
+        </div>
+    </div>
+</div>
+
+<div id="behavior" class="tab-panel">
+    <div class="ch-header">
+        <span class="content-badge red">Behavioral Intervention</span>
+        <h2>Managing Challenges</h2>
+        <p class="intro-p">We don't "fix" behavior; we understand its purpose (Function) to teach better ways of expression.</p>
+    </div>
+
+    <div class="modern-card abc-analysis-card">
+        <div class="abc-header">
+            <h4><i class="fas fa-microscope"></i> The ABC Data Tracking</h4>
+            <p>To change a behavior, you must first track it. Use this model:</p>
+        </div>
+        <div class="abc-steps">
+            <div class="abc-box"><strong>A</strong><span>Antecedent</span><small>What happened exactly BEFORE?</small></div>
+            <div class="abc-box"><strong>B</strong><span>Behavior</span><small>The Action (Hitting, Screaming, etc.)</small></div>
+            <div class="abc-box"><strong>C</strong><span>Consequence</span><small>What happened AFTER?</small></div>
+        </div>
+    </div>
+
+    <div class="behavior-grid-detailed">
+        <div class="modern-card detail-card border-red">
+            <div class="card-status crit">Critical Knowledge</div>
+            <i class="fas fa-bolt card-icon" style="color: #ef4444;"></i>
+            <h4>Meltdown vs. Tantrum</h4>
+            <p>Understanding the difference changes how you react.</p>
+            <ul class="detail-list">
+                <li><strong>Tantrum:</strong> Goal-driven (wants a toy). Stops when they get it or have an audience.</li>
+                <li><strong>Meltdown:</strong> Sensory overload. The child loses control. Requires safety and silence, NOT discipline.</li>
+            </ul>
+        </div>
+
+        <div class="modern-card detail-card">
+            <i class="fas fa-star card-icon t-mint"></i>
+            <h4>Positive Reinforcement</h4>
+            <p>Focusing on what the child does RIGHT rather than what they do wrong.</p>
+            <ul class="detail-list">
+                <li><strong>Token Economy:</strong> Use a sticker chart to reward staying calm during transitions.</li>
+                <li><strong>Immediate Reward:</strong> The reward must come within seconds of the good behavior to be effective.</li>
+            </ul>
+        </div>
+
+        <div class="modern-card detail-card">
+            <i class="fas fa-spa card-icon t-navy"></i>
+            <h4>Self-Regulation Tools</h4>
+            <p>Teaching the child how to "Cool Down" before the behavior escalates.</p>
+            <ul class="detail-list">
+                <li><strong>Deep Pressure:</strong> Weighted blankets or firm hugs to calm the nervous system.</li>
+                <li><strong>Safe Zone:</strong> A designated quiet corner in the house with dim lights and fidget toys.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+            <div id="selfcare" class="tab-panel">
+    <div class="ch-header">
+        <span class="content-badge therapy">Mental Health</span>
+        <h2>Caring for the Caregiver</h2>
+        <p class="intro-p">You are your child's most important resource. Taking care of yourself isn't selfish; it's a necessity for your child's progress.</p>
+    </div>
+
+    <div class="modern-card warning-card">
+        <h4><i class="fas fa-battery-quarter"></i> Recognizing Burnout</h4>
+        <p>If you feel constant exhaustion, loss of interest, or easily irritated, you might be experiencing "Caregiver Burnout."</p>
+    </div>
+
+    <div class="self-care-grid-detailed">
+        <div class="modern-card detail-card">
+            <div class="card-status">Mindset</div>
+            <i class="fas fa-heart card-icon" style="color: #f43f5e;"></i>
+            <h4>Emotional Resilience</h4>
+            <p>Accepting the diagnosis is a journey, not an event. It’s okay to feel grief, anger, or fatigue.</p>
+            <ul class="detail-list">
+                <li><strong>Let go of Guilt:</strong> Autism is a neurological difference; it is not caused by anything you did or didn't do.</li>
+                <li><strong>Celebrate Small Wins:</strong> Focus on your child's individual progress, not a "typical" timeline.</li>
+            </ul>
+        </div>
+
+        <div class="modern-card detail-card">
+            <i class="fas fa-coffee card-icon t-navy"></i>
+            <h4>Micro-Self-Care</h4>
+            <p>You don't need a whole day off to recharge. Small habits can save your mental energy.</p>
+            <ul class="detail-list">
+                <li><strong>The 15-Minute Rule:</strong> Spend 15 minutes a day doing something purely for yourself (reading, a hobby, or silence).</li>
+                <li><strong>Sensory Breaks:</strong> Just like your child, you might need a break from loud noises or constant demands.</li>
+            </ul>
+        </div>
+
+        <div class="modern-card detail-card">
+            <i class="fas fa-users card-icon t-mint"></i>
+            <h4>Building Your Village</h4>
+            <p>Isolation is the biggest enemy of a special-needs parent.</p>
+            <ul class="detail-list">
+                <li><strong>Support Groups:</strong> Join local Egyptian communities (online or offline) to share experiences and resources.</li>
+                <li><strong>Ask for Help:</strong> Identify 2-3 people you trust who can watch your child for an hour while you rest.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="inspirational-quote-box">
+        <i class="fas fa-quote-left"></i>
+        <p>Your child doesn't need a perfect parent; they need a <strong>healthy</strong> and <strong>present</strong> one.</p>
+    </div>
+</div>
+
+        </main>
+    </div>
+
+    <script src="./parent.js"></script>
+</body>
+</html>

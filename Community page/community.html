@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Community — AutiCare</title>
+<link rel="stylesheet" href="community.css"/>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../index.html" class="logo">AutiCare<span class="logo-dot"></span></a>
+  <a href="../index.html" class="back-link">← Back to Home</a>
+</nav>
+
+<!-- HERO -->
+<div class="community-hero">
+  <div class="hero-label">You Are Not Alone</div>
+  <h1>The AutiCare <em>Community</em></h1>
+  <p>A safe, supportive space where Egyptian parents share stories, ask questions, and lift each other up — every single day.</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><h3>12K+</h3><p>Active Families</p></div>
+    <div class="hero-stat"><h3>3.4K</h3><p>Stories Shared</p></div>
+    <div class="hero-stat"><h3>8.1K</h3><p>Questions Answered</p></div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="community-tabs">
+  <button class="tab-btn active" id="tab-stories" onclick="switchTab('stories')">
+    🌟 Success Stories <span class="tab-badge">3</span>
+  </button>
+  <button class="tab-btn" id="tab-posts" onclick="switchTab('posts')">
+    💬 Community Posts <span class="tab-badge">3</span>
+  </button>
+  <button class="tab-btn" id="tab-qa" onclick="switchTab('qa')">
+    ❓ Q&A <span class="tab-badge">3</span>
+  </button>
+</div>
+
+<!-- BODY -->
+<div class="community-body">
+
+  <!-- SUCCESS STORIES -->
+  <div class="tab-content active" id="content-stories">
+    <div id="storiesGrid" class="stories-grid"></div>
+  </div>
+
+  <!-- COMMUNITY POSTS -->
+  <div class="tab-content" id="content-posts">
+    <div class="forum-header">
+      <div>
+        <h2 style="font-family:'Playfair Display',serif;color:var(--navy);font-size:1.6rem;">Community Posts</h2>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:4px;">Share your experience, tips, or just say hello 👋</p>
+      </div>
+      <button class="btn-new-post" onclick="openNewPost()">+ Share a Post</button>
+    </div>
+    <div class="posts-list" id="postsList"></div>
+  </div>
+
+  <!-- Q&A -->
+  <div class="tab-content" id="content-qa">
+    <div class="qa-header">
+      <div>
+        <h2 style="font-family:'Playfair Display',serif;color:var(--navy);font-size:1.6rem;">Questions & Answers</h2>
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-top:4px;">Ask anything — parents and specialists are here to help</p>
+      </div>
+      <button class="btn-new-post" onclick="openAskQuestion()">+ Ask a Question</button>
+    </div>
+    <div class="qa-list" id="qaList"></div>
+  </div>
+
+</div>
+
+<!-- NEW POST MODAL -->
+<div class="modal-overlay" id="postModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-label">Share with the Community</div>
+    <h2>New Post</h2>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" id="postAuthor" placeholder="e.g. Sara Ahmed"/>
+    </div>
+    <div class="form-group">
+      <label>Category</label>
+      <select id="postTag">
+        <option>Activities</option>
+        <option>Screening</option>
+        <option>Specialists</option>
+        <option>Daily Life</option>
+        <option>Milestones</option>
+        <option>Tips</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Post Title</label>
+      <input type="text" id="postTitle" placeholder="What would you like to share?"/>
+    </div>
+    <div class="form-group">
+      <label>Your Story or Tip</label>
+      <textarea id="postBody" placeholder="Share your experience, what worked for you, or words of encouragement..."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-submit" onclick="submitPost()">Share Post ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ASK QUESTION MODAL -->
+<div class="modal-overlay" id="qaModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-label">Get Help from the Community</div>
+    <h2>Ask a Question</h2>
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" id="qaAuthor" placeholder="e.g. Mona Khaled"/>
+    </div>
+    <div class="form-group">
+      <label>Your Question</label>
+      <textarea id="qaQuestion" placeholder="What would you like to ask? Be as specific as possible — it helps others give better answers."></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+      <button class="btn-submit" onclick="submitQuestion()">Post Question ✓</button>
+    </div>
+  </div>
+</div>
+
+<script src="community.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+/* Autism page */
+.guide-container {max-width: 680px; margin: 0 auto;padding: 80px 20px; animation: fadeInUp 0.8s ease-out;}
+.page-intro { text-align: center; margin-bottom: 50px; }
+.accordion-item {background:rgba(255, 255, 255, 0.8);border-radius: 20px;backdrop-filter: blur(8px);margin-bottom: 12px;box-shadow: 0 10px 30px rgba(0,0,0,0.03);border:1px solid rgba(127, 209, 196, 0.2) ;overflow: hidden; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1)}
+.accordion-header {width: 100%; padding: 20px 25px; display: flex; justify-content: space-between; align-items: center; background: none; border: none; cursor: pointer; font-size: 1.1rem;font-weight: 600;color: var(--navy);}
+.accordion-content {max-height: 0;overflow: hidden;transition:all 0.5s cubic-bezier(0.4, 0, 0.2, 1);padding: 0 30px;color: var(--text-muted);line-height: 1.8;}
+.back-link { text-align: center; margin-top: 40px; }
+.back-link a { color: var(--navy); text-decoration: none; font-weight: 600; opacity: 0.6; }
+.back-link a:hover { opacity: 1; }
+.accordion-item.active .accordion-content {max-height: 500px; padding-bottom: 20px;transition: all 0.4s ease-in-out;}
+.accordion-item {background: #ffffff;border-radius: 18px; margin-bottom: 20px;border: 1px solid rgba(127, 209, 196, 0.15);box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);transition: all 0.3s ease;}
+.accordion-item:hover {transform: translateY(-5px); border-color: var(--mint);box-shadow: 0 20px 40px rgba(47, 109, 166, 0.1);}
+.accordion-header {padding: 22px 28px;font-size: 1.05rem;}
+.accordion-content p { margin: 0;line-height: 1.8;}
+.accordion-content ul {margin-top: 15px;padding-left: 15px;}
+.accordion-content li {margin-bottom: 10px; color: var(--text-muted);}
+.about-page {background: radial-gradient(circle at top right, #f0f9ff 0%, #ffffff 100%);min-height: 100vh;}
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.icon-rotate {display: inline-block;width: 32px;height: 32px;line-height: 32px;background: rgba(127, 209, 196, 0.1);border-radius: 50%;color: var(--mint-dark);transition: 0.4s;text-align: center;}
+.accordion-item.active .icon-rotate {background: var(--mint);color: white;transform: rotate(180deg);}
+.accordion-item.active .accordion-content {
+    max-height: 600px;
+    padding-bottom: 30px;
+}
+.accordion-content ul li {position: relative;padding-left: 20px;margin-bottom: 12px;list-style: none;}
+.accordion-content ul li::before {content: "→"; position: absolute; left: 0;color: var(--mint);font-weight: bold;}

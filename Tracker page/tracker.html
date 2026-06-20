@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress Tracker — AutiCare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="tracker.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<nav class="dash-nav">
+    <a href="../index.html" class="logo">AutiCare<span>.</span></a>
+    <div class="nav-right">
+        <span id="childNameDisplay">Child Profile</span>
+        <a href="../index.html" class="btn-back">Sign Out</a>
+    </div>
+</nav>
+
+<div class="dash-container">
+    <header class="dash-header">
+        <div class="badge">📊 Real-time Analytics</div>
+        <h1 id="welcomeText">Development Journey</h1>
+        <p>Tracking milestones and progress based on your latest screening.</p>
+    </header>
+
+<div class="daily-tip-box">
+    <div class="tip-header">
+        <span class="tip-tag">💡 Daily Insight</span>
+    </div>
+    <p id="dailyTipText" class="tip-message">Loading your supportive tip for today...</p>
+</div>
+
+<div class="stats-grid"> 
+   </div>
+
+
+<div class="stats-grid">
+        <div class="stat-card">
+            <span class="stat-label">Current Risk Level</span>
+            <div id="riskLevelDisplay" class="stat-value">--</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Next Evaluation</span>
+            <div id="nextEvalValue" class="stat-value" >--</div>
+        </div>
+        <div class="stat-card">
+            <span class="stat-label">Activities Recommended </span>
+            <div id="activitiesCount" class="stat-value">--</div>
+        </div>
+</div>
+<div class="main-chart-card">
+    <div class="chart-header">
+        <h3>Growth Analysis</h3>
+        <p>Your child's potential progress roadmap over 5 weeks</p>
+    </div>
+
+    <canvas id="progressChart"></canvas>
+
+    <p class="chart-note">
+        <strong>* Note:</strong> This graph represents a <strong>predicted roadmap</strong>. Actual progress depends on daily activity completion and consistency.
+    </p>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="tracker.js"></script>
+</body>
+</html>
